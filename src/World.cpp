@@ -176,6 +176,7 @@ void World::buildLights() {
             if (!cells_[x][z].walk) continue;
             bool want = ((x * 7 + z * 13) % 2 == 0) || (rng() % 4 == 0);
             if (!want) continue;
+            if (lights_.size() >= 18) continue;  // 灯管与点光源严格一一对应
             bool dead = (rng() % 7 == 0);
             cells_[x][z].lamp = true;
             cells_[x][z].lampDead = dead;
@@ -183,7 +184,6 @@ void World::buildLights() {
                 if (deadLampX_ < 0) { deadLampX_ = x; deadLampZ_ = z; }
                 continue;
             }
-            if (lights_.size() >= 18) continue;
             Light L;
             L.pos = cellCenter(x, z) + glm::vec3(0.0f, WALL_H - 0.18f, 0.0f);
             L.phase = (rng() % 1000) / 1000.0f * 2.0f * PI;
