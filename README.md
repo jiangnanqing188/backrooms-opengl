@@ -1,5 +1,7 @@
 # 低恐后室 · Backrooms（计算机图形图像处理上机）
 
+> 公开仓库：https://github.com/jiangnanqing188/backrooms-opengl
+
 用 vibe coding 实现的 C++ / OpenGL 第一人称低恐后室场景。只使用 **GLAD + GLFW + GLM**：无游戏引擎、无渲染框架、无模型/场景加载库，无任何外部图片、模型、贴图或音频文件。
 
 ## 硬性约束对照
